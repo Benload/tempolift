@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, StyleSheet, Modal, ActivityIndicator, TouchableOpacity, FlatList } from 'react-native';
+import { View, StyleSheet, Modal, ActivityIndicator, TouchableOpacity, FlatList } from 'react-native';
 import { ThemedText } from './ThemedText';
 
 const FAKE_DEVICES = [

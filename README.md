@@ -1,50 +1,56 @@
-# Welcome to your Expo app 👋
+# Tempolift
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Tempolift is a React Native prototype for a smart dumbbell companion app. It walks a lifter through pairing, a set of repetitions, and recovery before the next set. The interface is in Spanish.
 
-## Get started
+**Simulation scope** — The app generates device names, heart rate, repetitions, and lifting speed locally. It uses no Bluetooth connection or backend. Reloading clears the workout. The statistics tab displays fixed sample data independent of the current session.
 
-1. Install dependencies
+<p>
+  <img src="docs/workout.png" width="260" alt="Simulated workout with a repetition count and lifting speed">
+  <img src="docs/stats.png" width="260" alt="Sample monthly training volume and summary statistics">
+</p>
 
-   ```bash
-   npm install
-   ```
+## Run the demo
 
-2. Start the app
+Use Node.js 24 and npm. From the repository root, run
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```sh
+npm ci --ignore-scripts
+npm run web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Open the URL printed by Expo and use a phone-sized viewport. For a mobile simulator, run `npm run ios` or `npm run android` with the corresponding platform tools installed.
 
-## Learn more
+1. Tap **CONECTAR MANCUERNA** and select **Tempolift-A7B4** when the simulated scan finishes.
+2. Tap **COMENZAR**. Every 1.2 seconds, the app updates heart rate and speed. The repetition counter stops at 12.
+3. Tap **FINALIZAR SERIE**. During **RECUPERANDO...**, the app lowers the simulated heart rate toward 110 BPM. A short set can finish recovery in a single second.
+4. Tap **SIGUIENTE SERIE**. Check that **Serie** advances to 2 and **Reps** starts at 0.
+5. Open **Estadísticas** to see six months of sample training volume and summary metrics.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Implementation
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+Expo SDK 53 and Expo Router provide the shared mobile and web interface. The workout logic is split into three parts.
 
-## Join the community
+- [Workout screen](app/%28tabs%29/index.tsx) renders the current metrics and connects the pairing dialog to the session.
+- [Session hook](hooks/useTempolift.ts) schedules updates for the active phase and clears timers when the phase changes or the screen unmounts.
+- [Workout reducer](lib/workout.ts) handles transitions, set counts, and recovery. It receives simulated heart rate changes as input so tests can replay a session without waiting for timers.
 
-Join our community of developers creating universal apps.
+## Verification
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run export:web
+```
+
+[GitHub Actions](.github/workflows/ci.yml) runs these checks on pull requests and pushes to `main`. The [tests](tests/workout.test.cjs) exercise pairing, repeated sets, recovery, metric limits, and late events after disconnection.
+
+### Preview the web build
+
+The export renders the app in the browser from a single `dist/index.html`. After running `npm run export:web`, serve the folder locally with Python 3.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the demo](http://127.0.0.1:8080/) and switch tabs inside the app. To support direct links or reloads on `/stats` in a deployment, configure the host to serve `index.html` for client-side routes.

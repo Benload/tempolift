@@ -4,7 +4,7 @@ import { useTempolift } from '@/hooks/useTempolift';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StatusBar } from 'expo-status-bar';
-import { AnimatePresence, View as MotiView } from 'moti';
+import { View as MotiView } from 'moti';
 import React from 'react';
 import { SafeAreaView, StyleSheet, TouchableOpacity, View, Platform } from 'react-native';
 
@@ -20,7 +20,7 @@ export default function WorkoutScreen() {
       <MotiView from={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }}>
         <ThemedText style={styles.brandTitle}>TEMPOLIFT</ThemedText>
       </MotiView>
-      <MotiView from={{ opacity: 0, translateY: 20 }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 200 }}>
+      <MotiView from={{ opacity: 0, translateY: 20 }} animate={{ opacity: 1, translateY: 0 }} transition={{ delay: 200 }} style={{ width: '100%' }}>
         <TouchableOpacity style={styles.actionButton} onPress={hook.connect}>
           <ThemedText style={styles.buttonText}>CONECTAR MANCUERNA</ThemedText>
         </TouchableOpacity>
@@ -81,7 +81,7 @@ export default function WorkoutScreen() {
       <PairingModal
         isVisible={hook.appState === 'scanning' || hook.appState === 'connecting'}
         isConnecting={hook.appState === 'connecting'}
-        onSelectDevice={hook.connect}
+        onSelectDevice={hook.selectDevice}
       />
     </LinearGradient>
   );
@@ -122,6 +122,7 @@ const styles = StyleSheet.create({
   },
   brandTitle: {
     fontSize: 52,
+    lineHeight: 64,
     fontWeight: 'bold',
     color: 'white',
     textAlign: 'center',
@@ -143,6 +144,7 @@ const styles = StyleSheet.create({
   },
   bpmValue: {
     fontSize: 90,
+    lineHeight: 108,
     color: 'white',
     fontWeight: '200',
     // CORRECCIÓN: includeFontPadding evita recortes extra en Android
@@ -172,6 +174,7 @@ const styles = StyleSheet.create({
   },
   metricValue: {
     fontSize: 36,
+    lineHeight: 40,
     color: 'white',
     fontWeight: '500',
     textAlign: 'center',

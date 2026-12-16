@@ -2,10 +2,8 @@ import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
 import { Ionicons } from '@expo/vector-icons';
 import React from 'react';
-import { Dimensions, ScrollView, StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { LineChart } from 'react-native-chart-kit';
-
-const screenWidth = Dimensions.get('window').width;
 
 const chartData = {
     labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'],
@@ -20,6 +18,7 @@ const statsData = [
 ];
 
 export default function StatsScreen() {
+    const { width } = useWindowDimensions();
     return (
         <ThemedView style={styles.container}>
             <ScrollView contentContainerStyle={styles.scrollContent}>
@@ -29,7 +28,7 @@ export default function StatsScreen() {
                     <ThemedText type="subtitle" style={styles.cardTitle}>Volumen Mensual (kg)</ThemedText>
                     <LineChart
                         data={chartData}
-                        width={screenWidth - 40}
+                        width={width - 2 * (20 + 16)}
                         height={220}
                         chartConfig={{
                             backgroundColor: '#1E1E1E',
@@ -84,5 +83,5 @@ const styles = StyleSheet.create({
         gap: 8,
     },
     statLabel: { color: '#aaa', fontSize: 16 },
-    statValue: { color: 'white', fontSize: 24, fontWeight: 'bold' },
+    statValue: { color: 'white', fontSize: 24, lineHeight: 30, fontWeight: 'bold' },
 });
