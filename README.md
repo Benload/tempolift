@@ -2,7 +2,9 @@
 
 Tempolift is a React Native prototype for a smart dumbbell companion app. It walks a lifter through pairing, a set of repetitions, and recovery before the next set. The interface is in Spanish.
 
-**Simulation scope** — The app generates device names, heart rate, repetitions, and lifting speed locally. It uses no Bluetooth connection or backend. Reloading clears the workout. The statistics tab displays fixed sample data independent of the current session.
+**Simulation scope**
+
+The app generates device names, heart rate, repetitions, and lifting speed locally. It uses no Bluetooth connection or backend. Reloading clears the workout. The statistics tab displays fixed sample data independent of the current session.
 
 <p>
   <img src="docs/workout.png" width="260" alt="Simulated workout with a repetition count and lifting speed">
